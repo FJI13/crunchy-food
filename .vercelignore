@@ -1,0 +1,5 @@
+# Jamais envoyé à Vercel : secrets (variables saisies dans le projet Vercel) et builds locaux.
+.env*
+!.env.example
+.next
+node_modules

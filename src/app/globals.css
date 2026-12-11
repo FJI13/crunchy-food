@@ -1,0 +1,322 @@
+@import "tailwindcss";
+
+/*
+  Tokens repris du système de design Claude Design
+  (design/zip/_ds/.../tokens/*.css). Ne pas inventer de valeur ici :
+  toute nouvelle valeur doit d'abord exister dans les maquettes.
+*/
+
+:root {
+  /* Crunchy Food : 9 couleurs, aucune autre. */
+  --cf-jaune: #ffb800;
+  --cf-orange: #e85d04;
+  --cf-brun: #3a1d0d;
+  --cf-creme: #fff8ec;
+  --cf-blanc: #ffffff;
+  --cf-brun-80: #5a3a26;
+  --cf-creme-fonce: #f3e6cf;
+  --cf-succes: #2f7a3d;
+  --cf-erreur: #c0281c;
+
+  /* Ombre signature : dure, sans flou. Jamais d'ombre grise douce. */
+  --shadow-hard: 4px 4px 0 var(--cf-brun);
+  --shadow-hard-sm: 2px 2px 0 var(--cf-brun);
+  --shadow-hard-lg: 8px 8px 0 var(--cf-brun);
+
+  --ease-snap: cubic-bezier(0.3, 1.5, 0.6, 1);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 420ms;
+
+  --pattern-damier: repeating-conic-gradient(var(--cf-erreur) 0 25%, var(--cf-blanc) 0 50%) 0 0 / 32px 32px;
+
+  --container-max: 1280px;
+  --gutter: 24px;
+}
+
+@theme inline {
+  /* La palette Tailwind par défaut est retirée : seules les 9 couleurs existent. */
+  --color-*: initial;
+  --color-jaune: var(--cf-jaune);
+  --color-orange: var(--cf-orange);
+  --color-brun: var(--cf-brun);
+  --color-creme: var(--cf-creme);
+  --color-blanc: var(--cf-blanc);
+  --color-brun-80: var(--cf-brun-80);
+  --color-creme-fonce: var(--cf-creme-fonce);
+  --color-succes: var(--cf-succes);
+  --color-erreur: var(--cf-erreur);
+
+  --font-*: initial;
+  --font-display: var(--font-maiden), var(--font-ranga), Georgia, serif;
+  --font-label: var(--font-ranga), var(--font-bricolage), sans-serif;
+  --font-body: var(--font-bricolage), system-ui, sans-serif;
+
+  /* Échelle 14·16·18·24·32·42·56·75·100·133, corps 17 */
+  --text-14: 14px;
+  --text-16: 16px;
+  --text-17: 17px;
+  --text-18: 18px;
+  --text-24: 24px;
+  --text-32: 32px;
+  --text-42: 42px;
+  --text-56: 56px;
+  --text-75: 75px;
+  --text-100: 100px;
+  --text-133: 133px;
+
+  --leading-display: 0.9;
+  --leading-label: 1.1;
+  --leading-body: 1.55;
+  --tracking-display: 0.01em;
+  --tracking-label: 0.02em;
+
+  --radius-control: 6px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+
+  --shadow-hard: var(--shadow-hard);
+  --shadow-hard-sm: var(--shadow-hard-sm);
+  --shadow-hard-lg: var(--shadow-hard-lg);
+  --shadow-hard-jaune: 4px 4px 0 var(--cf-jaune);
+  --shadow-hard-erreur: 4px 4px 0 var(--cf-erreur);
+
+  --ease-snap: var(--ease-snap);
+  --ease-out: var(--ease-out);
+
+  --container-site: var(--container-max);
+}
+
+/* Base (base.css du système de design) */
+@layer base {
+  html {
+    overflow-x: clip;
+  }
+  body {
+    margin: 0;
+    background: var(--cf-creme);
+    color: var(--cf-brun);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Liens de texte uniquement : un lien stylé par classes (bouton, carte) garde son style. */
+  a:not([class]) {
+    color: var(--cf-brun);
+    text-decoration: underline;
+    text-decoration-color: var(--cf-jaune);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 3px;
+  }
+  a:not([class]):hover {
+    color: var(--cf-orange);
+    text-decoration-color: var(--cf-orange);
+  }
+  ::selection {
+    background: var(--cf-jaune);
+    color: var(--cf-brun);
+  }
+  :focus-visible {
+    outline: 3px solid var(--cf-orange);
+    outline-offset: 2px;
+  }
+}
+
+@utility cf-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+@utility cf-label {
+  font-family: var(--font-label);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+
+/* La croquée : morsure dans le coin haut droit */
+@utility cf-croquee {
+  -webkit-mask:
+    radial-gradient(circle at calc(100% - 6px) 34px, #0000 30px, #000 31px),
+    radial-gradient(circle at calc(100% - 46px) -4px, #0000 30px, #000 31px),
+    radial-gradient(circle at calc(100% + 8px) 82px, #0000 26px, #000 27px);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* Bord festonné (rangée de morsures) */
+@utility cf-croquee-bas {
+  -webkit-mask: radial-gradient(22px at 50% 100%, #0000 97%, #000) 50% 100% / 44px 100% repeat-x;
+  mask: radial-gradient(22px at 50% 100%, #0000 97%, #000) 50% 100% / 44px 100% repeat-x;
+}
+@utility cf-croquee-haut {
+  -webkit-mask: radial-gradient(22px at 50% 0, #0000 97%, #000) 50% 0 / 44px 100% repeat-x;
+  mask: radial-gradient(22px at 50% 0, #0000 97%, #000) 50% 0 / 44px 100% repeat-x;
+}
+
+@utility cf-damier {
+  background: var(--pattern-damier);
+}
+
+/* « On appuie » : l'ombre disparaît et l'élément se décale de sa taille */
+@utility cf-press {
+  box-shadow: var(--shadow-hard);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+  &:hover:not(:disabled),
+  &:active:not(:disabled) {
+    box-shadow: 0 0 0 var(--cf-brun);
+    transform: translate(4px, 4px);
+  }
+}
+@utility cf-press-sm {
+  box-shadow: var(--shadow-hard-sm);
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+  &:hover:not(:disabled),
+  &:active:not(:disabled) {
+    box-shadow: 0 0 0 var(--cf-brun);
+    transform: translate(2px, 2px);
+  }
+}
+
+@keyframes cf-chef-hop {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(4deg);
+  }
+}
+@keyframes cf-chef-shadow {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scaleX(0.7);
+    opacity: 0.5;
+  }
+}
+
+/* 404 : la carte d'Abidjan du chef oscille de ±3° (2,4 s). */
+@keyframes cf-carte-oscille {
+  0%,
+  100% {
+    rotate: 169deg;
+  }
+  50% {
+    rotate: 175deg;
+  }
+}
+
+/* Tiroirs (fiche, panier) : de la droite sur desktop, du bas sur mobile. 300 ms / 220 ms. */
+@keyframes cf-tiroir-in {
+  from {
+    transform: var(--cf-tiroir-depart);
+  }
+}
+@keyframes cf-tiroir-out {
+  to {
+    transform: var(--cf-tiroir-depart);
+  }
+}
+@keyframes cf-fondu-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes cf-fondu-out {
+  to {
+    opacity: 0;
+  }
+}
+.cf-tiroir {
+  --cf-tiroir-depart: translateX(100%);
+}
+@media (max-width: 759px) {
+  .cf-tiroir {
+    --cf-tiroir-depart: translateY(100%);
+  }
+}
+.cf-tiroir[data-state="open"] {
+  animation: cf-tiroir-in 300ms var(--ease-out);
+}
+.cf-tiroir[data-state="closed"] {
+  animation: cf-tiroir-out 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+.cf-voile[data-state="open"] {
+  animation: cf-fondu-in 200ms ease-out;
+}
+.cf-voile[data-state="closed"] {
+  animation: cf-fondu-out 220ms ease-in forwards;
+}
+
+/* Accueil : ticket de caisse au bas dentelé (avis) */
+.cf-ticket {
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat,
+    conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) bottom / 20px 10px repeat-x;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat,
+    conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) bottom / 20px 10px repeat-x;
+}
+/* Contour net qui épouse une forme découpée (ticket, coupon) */
+.cf-contour-brun {
+  filter: drop-shadow(2px 0 0 var(--cf-brun)) drop-shadow(-2px 0 0 var(--cf-brun)) drop-shadow(0 2px 0 var(--cf-brun))
+    drop-shadow(0 -2px 0 var(--cf-brun)) drop-shadow(4px 4px 0 var(--cf-brun));
+}
+.cf-contour-creme {
+  filter: drop-shadow(2px 0 0 var(--cf-creme)) drop-shadow(-2px 0 0 var(--cf-creme)) drop-shadow(0 2px 0 var(--cf-creme))
+    drop-shadow(0 -2px 0 var(--cf-creme)) drop-shadow(6px 6px 0 var(--cf-jaune));
+}
+/* Coupon à encoches, talon de --talon px à droite */
+.cf-coupon {
+  --talon: 200px;
+  -webkit-mask:
+    radial-gradient(circle 14px at calc(100% - var(--talon)) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 14px at calc(100% - var(--talon)) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle 14px at calc(100% - var(--talon)) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 14px at calc(100% - var(--talon)) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+/* Fiche technique au bord haut festonné */
+.cf-festons-haut {
+  -webkit-mask: radial-gradient(8px at 50% 0, #0000 97%, #000) 50% 0 / 20px 100% repeat-x;
+  mask: radial-gradient(8px at 50% 0, #0000 97%, #000) 50% 0 / 20px 100% repeat-x;
+}
+@keyframes cf-huile {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.cf-sans-barre {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
